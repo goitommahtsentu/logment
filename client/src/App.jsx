@@ -1,9 +1,18 @@
-const App = () => {
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Home } from './pages/Home.jsx'
+import { About } from './pages/About.jsx'
+import { SignIn } from './pages/SignIn.jsx'
+import { SignOut } from './pages/SignOut.jsx'
+
+export default function App() {
   return (
-    <div>
-      <h1 className='text-3xl font-bold underline text-red-500'>Hello World</h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/sign-out" element={<SignOut />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App
